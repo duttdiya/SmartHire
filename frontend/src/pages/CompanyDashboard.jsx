@@ -86,7 +86,7 @@ const [offerDetails, setOfferDetails] = useState({
     const fetchCompanyProfile = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/company/profile",
+          "https://smarthire-so60.onrender.com/api/company/profile",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -111,7 +111,7 @@ const [offerDetails, setOfferDetails] = useState({
   const fetchMyJobs = async () => {
     try {
       const response = await fetch(
-        "http://localhost:5000/api/company/my-jobs",
+        "https://smarthire-so60.onrender.com/api/company/my-jobs",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -145,7 +145,7 @@ const [offerDetails, setOfferDetails] = useState({
         const results = await Promise.all(
           jobs.map(async (item) => {
             const response = await fetch(
-              `http://localhost:5000/api/company/jobs/${item.job_id}/applicants`,
+              `https://smarthire-so60.onrender.com/api/company/jobs/${item.job_id}/applicants`,
               {
                 headers: {
                   Authorization: `Bearer ${token}`,
@@ -217,8 +217,8 @@ const [offerDetails, setOfferDetails] = useState({
 
       const response = await fetch(
         isEditing
-          ? `http://localhost:5000/api/company/jobs/${editingJobId}`
-          : "http://localhost:5000/api/company/jobs",
+          ? `https://smarthire-so60.onrender.com/api/company/jobs/${editingJobId}`
+          : "https://smarthire-so60.onrender.com/api/company/jobs",
         {
           method: isEditing ? "PUT" : "POST",
           headers: {
@@ -302,7 +302,7 @@ const [offerDetails, setOfferDetails] = useState({
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/company/jobs/${jobId}`,
+        `https://smarthire-so60.onrender.com/api/company/jobs/${jobId}`,
         {
           method: "DELETE",
           headers: {
@@ -332,7 +332,7 @@ const [offerDetails, setOfferDetails] = useState({
       setApplicantsLoading(true);
 
       const response = await fetch(
-        `http://localhost:5000/api/company/jobs/${job.job_id}/applicants`,
+        `https://smarthire-so60.onrender.com/api/company/jobs/${job.job_id}/applicants`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -364,7 +364,7 @@ const [offerDetails, setOfferDetails] = useState({
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/company/applications/${applicationId}/status`,
+        `https://smarthire-so60.onrender.com/api/company/applications/${applicationId}/status`,
         {
           method: "PUT",
           headers: {
@@ -410,7 +410,7 @@ const handleSendOffer = async (e) => {
     setOfferMessage("");
 
     const response = await fetch(
-      `http://localhost:5000/api/company/applications/${selectedApplicant.application_id}/send-offer`,
+      `https://smarthire-so60.onrender.com/api/company/applications/${selectedApplicant.application_id}/send-offer`,
       {
         method: "POST",
         headers: {

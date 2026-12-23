@@ -17,7 +17,7 @@ function Applications() {
     const fetchApplications = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/applications/my",
+          "https://smarthire-so60.onrender.com/api/applications/my",
           {
             headers: {
               Authorization: `Bearer ${token}`,

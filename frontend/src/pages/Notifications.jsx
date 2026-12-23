@@ -20,7 +20,7 @@ function Notifications() {
       setError("");
 
       const response = await fetch(
-        "http://localhost:5000/api/notifications/my",
+        "https://smarthire-so60.onrender.com/api/notifications/my",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -56,7 +56,7 @@ function Notifications() {
   useEffect(() => {
     if (!token) return;
 
-    const socket = io("http://localhost:5000", {
+    const socket = io("https://smarthire-so60.onrender.com", {
       auth: { token },
     });
 
@@ -102,7 +102,7 @@ function Notifications() {
   const handleMarkRead = async (notificationId) => {
     try {
       const response = await fetch(
-        `http://localhost:5000/api/notifications/${notificationId}/read`,
+        `https://smarthire-so60.onrender.com/api/notifications/${notificationId}/read`,
         {
           method: "PUT",
           headers: {
@@ -133,7 +133,7 @@ function Notifications() {
       setActionLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/notifications/read-all",
+        "https://smarthire-so60.onrender.com/api/notifications/read-all",
         {
           method: "PUT",
           headers: {
@@ -165,7 +165,7 @@ function Notifications() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/notifications/${notificationId}`,
+        `https://smarthire-so60.onrender.com/api/notifications/${notificationId}`,
         {
           method: "DELETE",
           headers: {
@@ -200,7 +200,7 @@ function Notifications() {
       setActionLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/notifications/clear-all",
+        "https://smarthire-so60.onrender.com/api/notifications/clear-all",
         {
           method: "DELETE",
           headers: {

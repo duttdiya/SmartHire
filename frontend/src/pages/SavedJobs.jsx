@@ -19,7 +19,7 @@ function SavedJobs() {
     const loadSavedJobs = async () => {
       try {
         const response = await fetch(
-          "http://localhost:5000/api/saved-jobs/my",
+          "https://smarthire-so60.onrender.com/api/saved-jobs/my",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -47,7 +47,7 @@ function SavedJobs() {
       setRemovingJob(jobId);
 
       const response = await fetch(
-        `http://localhost:5000/api/saved-jobs/${jobId}`,
+        `https://smarthire-so60.onrender.com/api/saved-jobs/${jobId}`,
         {
           method: "DELETE",
           headers: {

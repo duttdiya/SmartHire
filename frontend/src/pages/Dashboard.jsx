@@ -41,7 +41,7 @@ const [editProfileData, setEditProfileData] = useState({
 useEffect(() => {
   if (!token) return;
 
-  const socket = io("http://localhost:5000", {
+  const socket = io("https://smarthire-so60.onrender.com", {
     auth: {
       token: token,
     },
@@ -74,7 +74,7 @@ socket.on("new_notification", (newNotification) => {
 socket.on("jobs_changed", async () => {
   try {
     const response = await fetch(
-      "http://localhost:5000/api/matches/me",
+      "https://smarthire-so60.onrender.com/api/matches/me",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -114,11 +114,11 @@ useEffect(() => {
           savedJobsResponse,
             notificationsResponse,
       ] = await Promise.all([
-        fetch("http://localhost:5000/api/auth/profile", { headers }),
-        fetch("http://localhost:5000/api/matches/me", { headers }),
-        fetch("http://localhost:5000/api/applications/my", { headers }),
-        fetch("http://localhost:5000/api/saved-jobs/my", { headers }),
-        fetch("http://localhost:5000/api/notifications/my", {
+        fetch("https://smarthire-so60.onrender.com/api/auth/profile", { headers }),
+        fetch("https://smarthire-so60.onrender.com/api/matches/me", { headers }),
+        fetch("https://smarthire-so60.onrender.com/api/applications/my", { headers }),
+        fetch("https://smarthire-so60.onrender.com/api/saved-jobs/my", { headers }),
+        fetch("https://smarthire-so60.onrender.com/api/notifications/my", {
   headers,
 }),
       ]);
@@ -132,7 +132,7 @@ useEffect(() => {
 
   // Refresh job matches using updated skills
   const jobsResponse = await fetch(
-    "http://localhost:5000/api/matches/me",
+    "https://smarthire-so60.onrender.com/api/matches/me",
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -198,7 +198,7 @@ const handleProfileSave = async (e) => {
     setProfileEditMessage("");
 
     const response = await fetch(
-      "http://localhost:5000/api/auth/profile",
+      "https://smarthire-so60.onrender.com/api/auth/profile",
       {
         method: "PUT",
         headers: {
@@ -224,7 +224,7 @@ console.log("Skills being submitted:", skillsInput);
     }
 
     const profileResponse = await fetch(
-      "http://localhost:5000/api/auth/profile",
+      "https://smarthire-so60.onrender.com/api/auth/profile",
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -261,7 +261,7 @@ console.log("Profile after saving:", profileData.profile?.skills);
       setUploading(true);
       setResumeMessage("");
 
-      const response = await fetch("http://localhost:5000/api/resume/upload", {
+      const response = await fetch("https://smarthire-so60.onrender.com/api/resume/upload", {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
@@ -294,7 +294,7 @@ console.log("Profile after saving:", profileData.profile?.skills);
     );
 
     const response = await fetch(
-      `http://localhost:5000/api/saved-jobs/${jobId}`,
+      `https://smarthire-so60.onrender.com/api/saved-jobs/${jobId}`,
       {
         method: isSaved ? "DELETE" : "POST",
         headers: {
@@ -316,7 +316,7 @@ console.log("Profile after saving:", profileData.profile?.skills);
       );
     } else {
       const savedResponse = await fetch(
-        "http://localhost:5000/api/saved-jobs/my",
+        "https://smarthire-so60.onrender.com/api/saved-jobs/my",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -343,7 +343,7 @@ console.log("Profile after saving:", profileData.profile?.skills);
       setApplicationMessage("");
 
       const response = await fetch(
-        `http://localhost:5000/api/applications/${jobId}`,
+        `https://smarthire-so60.onrender.com/api/applications/${jobId}`,
         {
           method: "POST",
           headers: {
@@ -358,7 +358,7 @@ console.log("Profile after saving:", profileData.profile?.skills);
 
       if (data.success) {
         const historyResponse = await fetch(
-          "http://localhost:5000/api/applications/my",
+          "https://smarthire-so60.onrender.com/api/applications/my",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -498,7 +498,7 @@ className="relative px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/notifications/${notification.notification_id}/read`,
+        `https://smarthire-so60.onrender.com/api/notifications/${notification.notification_id}/read`,
         {
           method: "PUT",
           headers: {
@@ -667,7 +667,7 @@ className="relative px-4 py-2 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-
 
       <div className="mt-4 flex gap-3">
         <a
-          href={`http://localhost:5000${resumeUrl}`}
+          href={`https://smarthire-so60.onrender.com${resumeUrl}`}
           target="_blank"
           rel="noopener noreferrer"
           className="flex-1 rounded-lg bg-blue-600 px-3 py-2 text-center text-sm font-semibold text-white"
