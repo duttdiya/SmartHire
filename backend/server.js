@@ -20,17 +20,31 @@ const pool = require("./config/db");
 const app = express();
 const server = http.createServer(app);
 
+// Allowed frontend origins
+const allowedOrigins = (
+  process.env.FRONTEND_URL || "http://localhost:5173"
+)
+  .split(",")
+  .map((origin) => origin.trim());
+
+const corsOptions = {
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+      callback(new Error("Not allowed by CORS"));
+    }
+  },
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+};
+
 // Socket.IO setup
 const io = new Server(server, {
-  cors: {
-    origin: "http://localhost:5173",
-    methods: ["GET", "POST"],
-  },
+  cors: corsOptions,
 });
 
 // Make io available inside API routes
 app.set("io", io);
-
 
 io.use((socket, next) => {
   const token = socket.handshake.auth?.token;
@@ -65,11 +79,12 @@ io.on("connection", (socket) => {
   });
 });
 
-
-app.use(cors());
+// Middleware
+app.use(cors(corsOptions));
 app.use(express.json());
 app.use("/uploads", express.static("uploads"));
 
+// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/resume", resumeRoutes);
@@ -78,10 +93,13 @@ app.use("/api/applications", applicationRoutes);
 app.use("/api/company", companyRoutes);
 app.use("/api/saved-jobs", savedJobRoutes);
 app.use("/api/notifications", notificationRoutes);
+
+// Home route
 app.get("/", (req, res) => {
   res.send("SmartHire Backend is running successfully!");
 });
 
+// Database test route
 app.get("/api/test-db", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW()");
@@ -99,6 +117,7 @@ app.get("/api/test-db", async (req, res) => {
   }
 });
 
+// Start server
 const PORT = process.env.PORT || 5000;
 
 server.listen(PORT, () => {
