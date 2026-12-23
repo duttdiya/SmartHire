@@ -109,12 +109,14 @@ app.get("/api/test-db", async (req, res) => {
       message: "PostgreSQL connected successfully!",
       time: result.rows[0].now,
     });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Database connection failed",
-    });
-  }
+} catch (error) {
+  console.error("Database Error:", error);
+
+  res.status(500).json({
+    success: false,
+    message: "Database connection failed",
+  });
+}
 });
 
 // Start server
