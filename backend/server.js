@@ -20,12 +20,13 @@ const pool = require("./config/db");
 const app = express();
 const server = http.createServer(app);
 
-// Allowed frontend origins
-const allowedOrigins = (
-  process.env.FRONTEND_URL || "http://localhost:5173"
-)
-  .split(",")
-  .map((origin) => origin.trim());
+const allowedOrigins = [
+  "http://localhost:5173",
+  ...(process.env.FRONTEND_URL || "")
+    .split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+];
 
 const corsOptions = {
   origin: (origin, callback) => {
@@ -38,12 +39,14 @@ const corsOptions = {
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
 };
 
-// Socket.IO setup
+app.use(cors(corsOptions));
+app.use(express.json());
+app.use("/uploads", express.static("uploads"));
+
 const io = new Server(server, {
   cors: corsOptions,
 });
 
-// Make io available inside API routes
 app.set("io", io);
 
 io.use((socket, next) => {
@@ -79,12 +82,6 @@ io.on("connection", (socket) => {
   });
 });
 
-// Middleware
-app.use(cors(corsOptions));
-app.use(express.json());
-app.use("/uploads", express.static("uploads"));
-
-// API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/jobs", jobRoutes);
 app.use("/api/resume", resumeRoutes);
@@ -94,12 +91,10 @@ app.use("/api/company", companyRoutes);
 app.use("/api/saved-jobs", savedJobRoutes);
 app.use("/api/notifications", notificationRoutes);
 
-// Home route
 app.get("/", (req, res) => {
   res.send("SmartHire Backend is running successfully!");
 });
 
-// Database test route
 app.get("/api/test-db", async (req, res) => {
   try {
     const result = await pool.query("SELECT NOW()");
@@ -109,17 +104,16 @@ app.get("/api/test-db", async (req, res) => {
       message: "PostgreSQL connected successfully!",
       time: result.rows[0].now,
     });
-} catch (error) {
-  console.error("Database Error:", error);
+  } catch (error) {
+    console.error("Database Error:", error);
 
-  res.status(500).json({
-    success: false,
-    message: "Database connection failed",
-  });
-}
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed",
+    });
+  }
 });
 
-// Start server
 const PORT = process.env.PORT || 5000;
 
 server.listen(PORT, () => {
